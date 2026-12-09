@@ -145,7 +145,7 @@ export const Entry = () => {
       sx={{
         width: '100%',
         height: '100%',
-        margin: '2.5em',
+        margin: '2.5rem auto',
       }}
     >
       <Paper
