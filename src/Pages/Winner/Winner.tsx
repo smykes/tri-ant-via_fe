@@ -139,7 +139,7 @@ export const Winner = () => {
                           }
                         />
                       </ListItem>
-                      <Divider light />
+                      <Divider />
                     </>
                   );
                 })}

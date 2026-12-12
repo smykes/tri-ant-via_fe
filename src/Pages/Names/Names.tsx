@@ -1,13 +1,13 @@
-import { lazy, useEffect, useState } from "react";
-import { Endpoint } from "../../constants";
-import { Link } from "react-router-dom";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemAvatar from "@mui/material/ListItemAvatar";
-import Avatar from "@mui/material/Avatar";
-import { Container, Card, Typography, Skeleton } from "@mui/material";
-const ErrorMessage = lazy(() => import("../../Components/ErrorMessage"));
-import { IWinnersList } from "../../Interfaces/Interfaces";
+import { lazy, useEffect, useState } from 'react';
+import { Endpoint } from '../../constants';
+import { Link } from 'react-router-dom';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import Avatar from '@mui/material/Avatar';
+import { Container, Card, Typography, Skeleton } from '@mui/material';
+const ErrorMessage = lazy(() => import('../../Components/ErrorMessage'));
+import { IWinnersList } from '../../Interfaces/Interfaces';
 
 function Names() {
   const [dayWinner, setDayWinner] = useState<Array<IWinnersList>>();
@@ -41,25 +41,29 @@ function Names() {
       {!isLoading && !hasError && (
         <Container maxWidth="xs">
           <Typography
-            sx={{ textAlign: "center", fontWeight: 800, marginTop: "1em" }}
+            sx={{
+              textAlign: 'center',
+              fontWeight: 800,
+              marginTop: '1em',
+              marginBottom: '0',
+            }}
             color="text.secondary"
             gutterBottom
             variant="h5"
             component="h1"
-            mb="0"
           >
             Competitors
           </Typography>
-          <Card elevation={3} sx={{ marginTop: "1em", marginBottom: "3em" }}>
+          <Card elevation={3} sx={{ marginTop: '1em', marginBottom: '3em' }}>
             {dayWinner &&
               dayWinner?.map((winner) => {
                 return (
                   <List
                     key={winner.user}
                     sx={{
-                      width: "100%",
+                      width: '100%',
                       maxWidth: 360,
-                      bgcolor: "background.paper",
+                      bgcolor: 'background.paper',
                     }}
                     data-testid="individual_user"
                   >
@@ -67,7 +71,7 @@ function Names() {
                       <ListItemAvatar>
                         <Avatar
                           sx={{
-                            backgroundColor: "white",
+                            backgroundColor: 'white',
                           }}
                           aria-label="image of a flag"
                         >
@@ -90,10 +94,10 @@ function Names() {
             width={400}
             height={32}
             sx={{
-              marginLeft: "auto",
-              marginRight: "auto",
-              marginTop: "1em",
-              marginBottom: "1em",
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              marginTop: '1em',
+              marginBottom: '1em',
             }}
           />
 
@@ -101,7 +105,7 @@ function Names() {
             variant="rectangular"
             width={400}
             height={250}
-            sx={{ marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}
+            sx={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '1rem' }}
           />
         </>
       )}
