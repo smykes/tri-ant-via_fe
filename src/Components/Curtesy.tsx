@@ -1,7 +1,7 @@
 import { Card, CardContent, Typography, CardActions } from '@mui/material';
 import { Container } from '@mui/system';
 import * as React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 const Curtesy = () => {
   return (
     <Typography

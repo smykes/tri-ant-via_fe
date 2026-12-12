@@ -1,6 +1,6 @@
 import { lazy, useEffect, useState } from 'react';
 import { Endpoint } from '../../constants';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';

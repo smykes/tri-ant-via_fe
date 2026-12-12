@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import { Login } from './Pages/Login/Login';
 import { Search } from './Pages/Search/Search';
 import { Landing } from './Pages/Landing/Landing';
