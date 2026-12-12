@@ -4,7 +4,7 @@
 import Names from "./Names";
 import { render, screen } from "../../utils/test-utils";
 import { Endpoint } from "../../constants";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { UsersList } from "../../test/mocks/mockData";
 import React from "react";

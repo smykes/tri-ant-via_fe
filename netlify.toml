@@ -14,7 +14,7 @@
 [build]
     publish = "dist/"
     command = "CI=false && npm run build" # CI=false is used because Netlify fails builds that have warnings, which we probably don't want
-    environment = { NODE_VERSION = "20.11.0" }
+    environment = { NODE_VERSION = "22.22.0" }
 # See .env for default environment variable values
 
 [context.production.environment]

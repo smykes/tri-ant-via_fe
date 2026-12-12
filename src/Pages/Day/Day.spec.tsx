@@ -7,7 +7,7 @@ import React from "react";
 import Day from "./Day";
 import { render, screen } from "../../utils/test-utils";
 import { Endpoint } from "../../constants";
-import { BrowserRouter, MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 import { Day as DayData } from "../../test/mocks/mockData";
 describe("Not Found", async () => {

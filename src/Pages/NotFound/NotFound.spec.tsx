@@ -3,7 +3,7 @@
  */
 import { NotFound } from "./NotFound";
 import { render, screen } from "../../utils/test-utils";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import React from "react";
 

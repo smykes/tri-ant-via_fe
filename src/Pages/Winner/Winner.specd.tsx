@@ -4,7 +4,7 @@
 // import React from "react";
 // import { Winner } from "./Winner";
 // import { render, screen } from "../../utils/test-utils";
-// import { BrowserRouter } from "react-router-dom";
+// import { BrowserRouter } from "react-router";
 // import { describe, expect, it } from "vitest";
 
 // describe("Not Found", async () => {

@@ -1,5 +1,5 @@
 import { ReactElement } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 
 type ProtectedProps = {
   children: ReactElement;
