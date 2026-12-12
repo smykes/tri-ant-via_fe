@@ -1,13 +1,13 @@
-import { lazy, useEffect, useState } from "react";
-import { Endpoint } from "../../constants";
-import { Link } from "react-router-dom";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemAvatar from "@mui/material/ListItemAvatar";
-import Avatar from "@mui/material/Avatar";
-import { Container, Card, Typography, Skeleton } from "@mui/material";
-const ErrorMessage = lazy(() => import("../../Components/ErrorMessage"));
-import { ITopList } from "../../Interfaces/Interfaces";
+import { lazy, useEffect, useState } from 'react';
+import { Endpoint } from '../../constants';
+import { Link } from 'react-router-dom';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import Avatar from '@mui/material/Avatar';
+import { Container, Card, Typography, Skeleton } from '@mui/material';
+const ErrorMessage = lazy(() => import('../../Components/ErrorMessage'));
+import { ITopList } from '../../Interfaces/Interfaces';
 
 export const Leaderboard = () => {
   const [dayWinner, setDayWinner] = useState<Array<ITopList>>();
@@ -41,25 +41,29 @@ export const Leaderboard = () => {
       {!isLoading && !hasError && (
         <Container maxWidth="xs">
           <Typography
-            sx={{ textAlign: "center", fontWeight: 800, marginTop: "1em" }}
+            sx={{
+              textAlign: 'center',
+              fontWeight: 800,
+              marginTop: '1em',
+              marginBottom: '0',
+            }}
             color="text.secondary"
             gutterBottom
             variant="h5"
             component="h1"
-            mb="0"
           >
             Top Ten
           </Typography>
-          <Card elevation={3} sx={{ marginTop: "1em", marginBottom: "3em" }}>
+          <Card elevation={3} sx={{ marginTop: '1em', marginBottom: '3em' }}>
             {dayWinner &&
               dayWinner?.map((winner, index) => {
                 return (
                   <List
                     key={winner.name}
                     sx={{
-                      width: "100%",
+                      width: '100%',
                       maxWidth: 360,
-                      bgcolor: "background.paper",
+                      bgcolor: 'background.paper',
                     }}
                     data-testid="individual_user"
                   >
@@ -81,10 +85,10 @@ export const Leaderboard = () => {
             width={400}
             height={32}
             sx={{
-              marginLeft: "auto",
-              marginRight: "auto",
-              marginTop: "1em",
-              marginBottom: "1em",
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              marginTop: '1em',
+              marginBottom: '1em',
             }}
           />
 
@@ -92,7 +96,7 @@ export const Leaderboard = () => {
             variant="rectangular"
             width={400}
             height={250}
-            sx={{ marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}
+            sx={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '1rem' }}
           />
         </>
       )}

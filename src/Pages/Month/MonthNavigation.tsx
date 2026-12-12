@@ -1,18 +1,18 @@
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import { Link } from "react-router-dom";
-import IconButton from "@mui/material/IconButton";
-import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
-import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
-import { getYear, getMonth, addMonths, subMonths } from "date-fns";
-import { useParams } from "react-router";
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import { Link } from 'react-router-dom';
+import IconButton from '@mui/material/IconButton';
+import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
+import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
+import { getYear, getMonth, addMonths, subMonths } from 'date-fns';
+import { useParams } from 'react-router';
 import {
   getMonthByString,
   getNextMonthNormalized,
   getPreviousMonthNormalized,
-} from "../../Helpers/Functions/dateFunctions";
-import { IMonthNavigation } from "../../Interfaces/Interfaces";
-import { Skeleton } from "@mui/material";
+} from '../../Helpers/Functions/dateFunctions';
+import { IMonthNavigation } from '../../Interfaces/Interfaces';
+import { Skeleton } from '@mui/material';
 
 const MonthNavigation = (props: IMonthNavigation) => {
   // month determined by params
@@ -49,12 +49,12 @@ const MonthNavigation = (props: IMonthNavigation) => {
       {!isLoading && !hasError && (
         <Box
           sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginTop: '1.5em',
+            marginBottom: '0',
           }}
-          mt="1.5em"
-          mb="0"
         >
           <Link to={`/month/${previousMonthNormalized}/${previousYear}`}>
             <IconButton color="primary" aria-label="Previous Month">
@@ -62,12 +62,11 @@ const MonthNavigation = (props: IMonthNavigation) => {
             </IconButton>
           </Link>
           <Typography
-            sx={{ textAlign: "center", fontWeight: 800 }}
+            sx={{ textAlign: 'center', fontWeight: 800, mb: '0' }}
             color="text.secondary"
             gutterBottom
             variant="h5"
             component="h1"
-            mb="0"
           >
             {monthName} {yearNormalized}
           </Typography>
@@ -86,14 +85,14 @@ const MonthNavigation = (props: IMonthNavigation) => {
           width={400}
           height={32}
           sx={{
-            marginLeft: "auto",
-            marginRight: "auto",
-            marginTop: "1em",
-            marginBottom: "1em",
+            marginLeft: 'auto',
+            marginRight: 'auto',
+            marginTop: '1em',
+            marginBottom: '1em',
           }}
         />
       )}
-      {!isLoading && hasError && ""}
+      {!isLoading && hasError && ''}
     </>
   );
 };
