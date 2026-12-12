@@ -40,7 +40,7 @@ interface IFormArray {
 const validationSchema = yup.object({
   clue: yup.string().required('A clue is required'),
   answer: yup.string().required('An answer is required'),
-  user: yup.string().required('A user name is required'),
+  user: yup.string().trim().required('A user name is required'),
   url: yup.string().url().required('A link is required'),
   location: yup.string().required('A location is required'),
   date: yup.date().required(),
@@ -77,7 +77,9 @@ export const Entry = () => {
 
   async function fetchUsersFromAPI(inputValue: string) {
     const res = await fetch(
-      `${Endpoint.BACKEND_API}trivia/search/users?name=${inputValue}`
+      `${Endpoint.BACKEND_API}trivia/search/users?name=${encodeURIComponent(
+        inputValue
+      )}`
     );
     const json = await res.json();
     setSearchUserResults(json);
@@ -93,14 +95,21 @@ export const Entry = () => {
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      console.log(values);
+      const trimmedUser = values.user.trim();
+      if (!trimmedUser || trimmedUser === '@') {
+        formik.setFieldError('user', 'A user name is required');
+        return;
+      }
+      const user = trimmedUser.startsWith('@')
+        ? trimmedUser
+        : `@${trimmedUser}`;
       const dt = format(startOfDay(values.date), 'T');
       const postData = {
         clue_date: dt,
         clue: values.clue,
         winners: [
           {
-            user: values.user,
+            user,
             country: values.location.split('-')[1],
             flag: values.location.split('-')[2],
             country_code: values.location.split('-')[0],
@@ -111,10 +120,7 @@ export const Entry = () => {
       };
       const submitResponse = await saveData(postData);
       if (!submitResponse.error) {
-        // TODO: figure out why this isn't working for the user field.
-        // Not sure why resetForm isn't doing this, or why this isn't working
         formik.resetForm();
-        formik.setFieldValue('user', '');
         const options: Intl.DateTimeFormatOptions = {
           month: 'short',
           day: 'numeric',
@@ -243,16 +249,17 @@ export const Entry = () => {
                 marginLeft: 'auto',
                 marginRight: 'auto',
               }}
-              value={
-                searchUserResults.find(
-                  (user) => user.name === formik.values.user
-                ) || null
-              }
-              getOptionLabel={(option) => option.name}
-              onChange={(e, value) => {
-                formik.setFieldValue('user', value?.name || '');
+              freeSolo
+              value={formik.values.user || null}
+              inputValue={formik.values.user}
+              onChange={(_, value) => {
+                formik.setFieldValue('user', value ?? '');
               }}
-              // onInputChange={(e, value) => setInputValue(value)}
+              onInputChange={(_, value) => {
+                formik.setFieldValue('user', value);
+                setInputValue(value);
+              }}
+              onBlur={() => formik.setFieldTouched('user', true)}
               renderInput={(params) => (
                 <TextField
                   key={params.id}
@@ -264,7 +271,7 @@ export const Entry = () => {
                   helperText={formik.touched.user && formik.errors.user}
                 />
               )}
-              options={searchUserResults}
+              options={searchUserResults.map((u) => u.name)}
             />
 
             <InputLabel id="location-label">Location</InputLabel>
