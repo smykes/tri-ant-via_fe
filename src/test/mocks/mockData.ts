@@ -1,10 +1,10 @@
 export const UsersList = [
-  "@CanaDNA",
-  "@Celista",
-  "@Tactix47",
-  "@Tarzan_2319",
-  "@TowardsNight",
-  "@atalanoa",
+  { user: "@CanaDNA", flag: "🇨🇦" },
+  { user: "@Celista", flag: "🇺🇸" },
+  { user: "@Tactix47", flag: "🇬🇧" },
+  { user: "@Tarzan_2319", flag: "🇮🇳" },
+  { user: "@TowardsNight", flag: "🇦🇺" },
+  { user: "@atalanoa", flag: "🇳🇿" },
 ];
 
 export const Day = {
