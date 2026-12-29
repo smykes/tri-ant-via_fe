@@ -1,11 +1,20 @@
-import { lazy, useEffect, useState } from 'react';
+import { lazy, useEffect, useMemo, useState } from 'react';
 import { Endpoint } from '../../constants';
 import { Link } from 'react-router';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import Avatar from '@mui/material/Avatar';
-import { Container, Card, Typography, Skeleton } from '@mui/material';
+import {
+  Container,
+  Card,
+  Typography,
+  Skeleton,
+  TextField,
+  InputAdornment,
+  Box,
+} from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
 const ErrorMessage = lazy(() => import('../../Components/ErrorMessage'));
 import { IWinnersList } from '../../Interfaces/Interfaces';
 
@@ -13,6 +22,21 @@ function Names() {
   const [dayWinner, setDayWinner] = useState<Array<IWinnersList>>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hasError, setHasError] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
+  const [debouncedSearch, setDebouncedSearch] = useState<string>('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchText), 500);
+    return () => clearTimeout(timer);
+  }, [searchText]);
+
+  const filteredWinners = useMemo(() => {
+    const query = debouncedSearch.trim().toLowerCase();
+    if (!dayWinner || !query) return dayWinner;
+    return dayWinner.filter((winner) =>
+      winner.user.toLowerCase().includes(query)
+    );
+  }, [dayWinner, debouncedSearch]);
 
   useEffect(() => {
     async function getAllUsers() {
@@ -55,8 +79,35 @@ function Names() {
             Competitors
           </Typography>
           <Card elevation={3} sx={{ marginTop: '1em', marginBottom: '3em' }}>
-            {dayWinner &&
-              dayWinner?.map((winner) => {
+            <Box sx={{ padding: '1rem 1rem 0' }}>
+              <TextField
+                label="Search competitors"
+                type="search"
+                size="small"
+                fullWidth
+                value={searchText}
+                onChange={(event) => setSearchText(event.target.value)}
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+              />
+            </Box>
+            {filteredWinners?.length === 0 && (
+              <Typography
+                sx={{ padding: '1rem', textAlign: 'center' }}
+                color="text.secondary"
+              >
+                No competitors match
+              </Typography>
+            )}
+            {filteredWinners &&
+              filteredWinners.map((winner) => {
                 return (
                   <List
                     key={winner.user}
