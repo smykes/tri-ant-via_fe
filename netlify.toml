@@ -6,7 +6,7 @@
 # [context.production]
 #   publish = "./build"
 #   command = "echo 'npm install && npm run build'"
-#   environment = { NODE_VERSION = "14.18.3" }
+#   environment = { NODE_VERSION = "24.11.0" }
 
 # [context.production.environment]
 #   API = "https://tri-ant-via-be.herokuapp.com/"
